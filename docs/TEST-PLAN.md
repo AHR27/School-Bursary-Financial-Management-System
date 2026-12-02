@@ -16,3 +16,9 @@
 ## Security
 - [x] CSRF tokens are present on forms.
 - [x] Admin vs. Regular user roles are enforced.
+
+## File Uploads
+- [x] User can upload a PDF/JPG receipt for an expense.
+- [x] System rejects invalid file types (only allows PDF, JPG, PNG).
+- [x] System rejects files larger than 2MB.
+- [x] Authorized users can securely download the receipt via the "Receipt" button.
