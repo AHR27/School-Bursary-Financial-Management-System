@@ -23,3 +23,17 @@ body { min-height: 100vh; }
     border-bottom: 2px solid #ffffff; /* Adds a neat white underline */
     border-radius: 5px 5px 0 0; /* Keeps the top corners rounded, flat bottom */
 }
+
+/* Allow the navigation links to shrink slightly on smaller screens */
+.navbar-nav .nav-link {
+    padding: 8px 10px; 
+    font-size: 0.9rem;
+}
+
+/* Ensure the dropdown menu button works nicely on mobile */
+.navbar-toggler {
+    border: none;
+}
+.navbar-toggler:focus {
+    box-shadow: none;
+}
