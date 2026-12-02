@@ -22,3 +22,8 @@
 - [x] System rejects invalid file types (only allows PDF, JPG, PNG).
 - [x] System rejects files larger than 2MB.
 - [x] Authorized users can securely download the receipt via the "Receipt" button.
+
+## Enhancements
+- [x] **Enhancement 1 (Search & Filter):** Verified searching across Students and Financial records.
+- [x] **Enhancement 2 (PDF Output / Reporting):** Successfully generated a Financial Summary Report and tested the "Print to PDF"
+      functionality.
