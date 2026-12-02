@@ -1,3 +1,25 @@
 body { min-height: 100vh; }
 .card { border: 0; }
 .table td, .table th { vertical-align: middle; }
+
+/* Hover effect to the top navigation tabs */
+.navbar-nav .nav-link {
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border-radius: 5px;
+    margin: 0 2px;
+    padding: 8px 12px;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff !important;
+}
+
+/* Style for the currently active tab */
+.navbar-nav .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.3); /* Slightly darker/denser than the hover effect */
+    color: #ffffff !important;
+    font-weight: 600; /* Makes the active tab text bold */
+    border-bottom: 2px solid #ffffff; /* Adds a neat white underline */
+    border-radius: 5px 5px 0 0; /* Keeps the top corners rounded, flat bottom */
+}
