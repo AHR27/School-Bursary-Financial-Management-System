@@ -51,8 +51,14 @@ final class StudentController
         $oldInput=\old_input();
         $editRecord=null;
         if(isset($_GET['edit'])) { $editRecord=Student::find((int)$_GET['edit']); if(!$editRecord || (Auth::user()['role']!=='Administrator' && (int)$editRecord['created_by']!==(int)Auth::user()['id'])) { http_response_code(403); exit('Not authorized.'); } }
-        $grades = $pdo->query("SELECT id, grade_name FROM grades ORDER BY grade_name")->fetchAll();
-        $classes = $pdo->query("SELECT id, class_name FROM classes ORDER BY class_name")->fetchAll();
+        $grades = $pdo->query("
+            SELECT id, grade_name 
+            FROM grades 
+            ORDER BY 
+                CAST(grade_name AS UNSIGNED) ASC, 
+                grade_name ASC
+        ")->fetchAll();
+        $classes = $pdo->query("SELECT id, class_name, grade_id FROM classes ORDER BY class_name")->fetchAll();
         $years = $pdo->query("SELECT id, year_name FROM academic_years ORDER BY year_name DESC")->fetchAll();
         require dirname(__DIR__) . '/views/students/create.php';
     }
