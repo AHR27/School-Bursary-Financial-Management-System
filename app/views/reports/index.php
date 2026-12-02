@@ -1,5 +1,34 @@
 <?php require dirname(__DIR__).'/layouts/header.php'; ?>
-<h1 class="h2 mb-3">Financial Reports</h1>
-<form method="get" class="row g-3 align-items-end mb-4"><input type="hidden" name="page" value="reports"><div class="col-sm-4"><label class="form-label" for="from">From</label><input class="form-control" type="date" id="from" name="from" value="<?= e($from) ?>" required></div><div class="col-sm-4"><label class="form-label" for="to">To</label><input class="form-control" type="date" id="to" name="to" value="<?= e($to) ?>" required></div><div class="col-sm-4"><button class="btn btn-primary">Generate report</button></div></form>
-<div class="card shadow-sm"><div class="card-body"><h2 class="h5">Financial summary</h2><p class="text-secondary">Period: <?= e($from) ?> to <?= e($to) ?></p><div class="table-responsive"><table class="table"><tbody><?php foreach(['Fees assigned'=>'fees','Student payments'=>'payments','Other income'=>'other_income','Total income'=>'total_income','Expenses'=>'expenses','Net financial position'=>'net'] as $label=>$key): ?><tr><th><?= e($label) ?></th><td class="text-end"><?= e(money($summary[$key])) ?></td></tr><?php endforeach; ?></tbody></table></div></div></div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h2 mb-0"><?= e($pageTitle) ?></h1>
+    <button class="btn btn-primary" onclick="window.print()">Print Report</button>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title mb-4">Financial Summary</h5>
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <th style="width: 50%;">Total Fees Assessed</th>
+                    <td class="text-end">JMD $<?= number_format($summary['total_fees'], 2) ?></td>
+                </tr>
+                <tr>
+                    <th>Total Payments Received</th>
+                    <td class="text-end text-success">JMD $<?= number_format($summary['total_payments'], 2) ?></td>
+                </tr>
+                <tr>
+                    <th>Total Outstanding Balance</th>
+                    <td class="text-end text-danger">JMD $<?= number_format($summary['outstanding'], 2) ?></td>
+                </tr>
+                <tr>
+                    <th>Total Expenses</th>
+                    <td class="text-end text-danger">JMD $<?= number_format($summary['total_expenses'], 2) ?></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
 <?php require dirname(__DIR__).'/layouts/footer.php'; ?>

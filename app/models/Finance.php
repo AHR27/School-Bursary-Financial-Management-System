@@ -156,4 +156,25 @@ final class Finance
         $table=match($type){'fees'=>'student_fees','payments'=>'payments','income'=>'other_income','expenses'=>'expenses','activities'=>'activities','budgets'=>'budgets',default=>throw new \InvalidArgumentException('This record cannot be deleted')};
         $stmt=Database::connection()->prepare("DELETE FROM {$table} WHERE id=?"); $stmt->execute([$id]);
     }
+
+    public static function getFinancialSummary(): array
+{
+    $pdo = \App\Core\Database::connection();
+    
+    // Calculate total fees assigned
+    $fees = $pdo->query("SELECT SUM(amount) FROM student_fees")->fetchColumn() ?: 0;
+    
+    // Calculate total payments received
+    $payments = $pdo->query("SELECT SUM(amount) FROM payments")->fetchColumn() ?: 0;
+    
+    // Calculate total expenses
+    $expenses = $pdo->query("SELECT SUM(amount) FROM expenses")->fetchColumn() ?: 0;
+
+    return [
+        'total_fees' => $fees,
+        'total_payments' => $payments,
+        'total_expenses' => $expenses,
+        'outstanding' => $fees - $payments
+    ];
+}
 }
