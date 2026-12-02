@@ -33,7 +33,6 @@ Enhancement 2: Dashboard Statistics: A dynamic dashboard calculating total fees,
 
 Prerequisites:
 To run this project locally, you must have the following installed:
-
 -Docker Desktop (Ensure WSL 2 is enabled if on Windows)
 -Git
 -Visual Studio Code
