@@ -27,7 +27,7 @@ body { min-height: 100vh; }
 /* Allow the navigation links to shrink slightly on smaller screens */
 .navbar-nav .nav-link {
     padding: 8px 10px; 
-    font-size: 0.9rem;
+    font-size: 0.85rem;
 }
 
 /* Ensure the dropdown menu button works nicely on mobile */
@@ -36,4 +36,19 @@ body { min-height: 100vh; }
 }
 .navbar-toggler:focus {
     box-shadow: none;
+}
+
+.user-profile-block {
+    white-space: nowrap;
+    margin-left: 10px;
+    line-height: 1.1;
+}
+
+.navbar-brand {
+    font-size: 1rem; /* Shrinks the title slightly */
+    margin-right: 2rem; /* Pushes the links away */
+}
+.navbar-nav .nav-link {
+    font-size: 0.85rem; 
+    padding: 8px 10px;
 }

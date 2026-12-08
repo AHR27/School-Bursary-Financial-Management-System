@@ -12,8 +12,8 @@ $flashMessage = get_flash();
 </head>
 <body class="bg-light">
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-  <div class="container">
-    <a class="navbar-brand fw-semibold" href="?page=dashboard">Welcome to School Bursary and Financial Management System</a>
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-semibold text-nowrap" href="?page=dashboard" style="font-size: 1.1rem;">Welcome to School Bursary</a>
     
     <?php if(Auth::check()): ?>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -21,7 +21,9 @@ $flashMessage = get_flash();
     </button>
     
     <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      
+      <!-- NAVIGATION LINKS (Moved to the left) -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-nowrap">
         <?php foreach(['dashboard'=>'Dashboard','students'=>'Students','fees'=>'Fees','payments'=>'Payments','income'=>'Other Income','expenses'=>'Expenses','activities'=>'Activities','reports'=>'Reports'] as $route=>$label): 
             $isActive = (($_GET['page'] ?? 'dashboard') === $route);
         ?>
@@ -38,13 +40,13 @@ $flashMessage = get_flash();
         <?php endif; ?>
       </ul>
       
-      <!-- User Profile & Logout -->
-      <div class="d-flex align-items-center gap-3 text-white mt-2 mt-lg-0">
-          <div class="d-flex flex-column align-items-end text-end" style="line-height: 1.1; white-space: nowrap;">
-              <span class="fw-bold" style="font-size: 0.85rem;">
+      <!-- USER PROFILE & LOGOUT (Moved to the far right) -->
+      <div class="d-flex align-items-center gap-3 text-white mt-2 mt-lg-0 ms-4">
+          <div class="d-flex flex-column text-end user-profile-block" style="line-height: 1.1;">
+              <span class="fw-bold text-nowrap" style="font-size: 0.85rem;">
                   <?= e(Auth::user()['name']) ?>
               </span>
-              <span class="text-white-50" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px;">
+              <span class="text-white-50 text-nowrap" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px;">
                   <?= e(Auth::user()['role']) ?>
               </span>
           </div>
