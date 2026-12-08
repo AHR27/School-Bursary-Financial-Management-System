@@ -4,6 +4,24 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/vendor/autoload.php';
 require dirname(__DIR__) . '/app/config/bootstrap.php';
 
+require_once dirname(__DIR__) . '/app/core/Database.php';
+require_once dirname(__DIR__) . '/app/core/Auth.php';
+require_once dirname(__DIR__) . '/app/core/Mailer.php';
+require_once dirname(__DIR__) . '/app/core/Audit.php';
+require_once dirname(__DIR__) . '/app/core/Helpers.php';
+
+require_once dirname(__DIR__) . '/app/models/User.php';
+require_once dirname(__DIR__) . '/app/models/Student.php';
+require_once dirname(__DIR__) . '/app/models/Finance.php';
+
+require_once dirname(__DIR__) . '/app/controllers/AuthController.php';
+require_once dirname(__DIR__) . '/app/controllers/DashboardController.php';
+require_once dirname(__DIR__) . '/app/controllers/StudentController.php';
+require_once dirname(__DIR__) . '/app/controllers/FinanceController.php';
+require_once dirname(__DIR__) . '/app/controllers/ReportController.php';
+require_once dirname(__DIR__) . '/app/controllers/AuditController.php';
+require_once dirname(__DIR__) . '/app/controllers/ReceiptController.php';
+
 use App\Core\Auth;
 use App\Controllers\AuthController;
 use App\Controllers\StudentController;
