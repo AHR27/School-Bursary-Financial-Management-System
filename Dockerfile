@@ -33,6 +33,9 @@ RUN composer dump-autoload --optimize
 RUN mkdir -p /var/www/html/storage/receipts \
     && chown -R www-data:www-data /var/www/html
 
+# Increase PHP-FPM worker limit for Railway
+RUN sed -i 's/pm.max_children = 5/pm.max_children = 20/g' /usr/local/etc/php-fpm.d/www.conf
+
 # Copy the custom Nginx configuration
 COPY docker/nginx.conf /etc/nginx/sites-available/default
 
