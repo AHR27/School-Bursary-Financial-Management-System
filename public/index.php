@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require dirname(_DIR_) . '/vendor/autoload.php';
+require dirname(__DIR__) . '/vendor/autoload.php';
 require dirname(__DIR__) . '/app/config/bootstrap.php';
 
 use App\Core\Auth;
