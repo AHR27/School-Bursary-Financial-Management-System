@@ -17,7 +17,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 
 # Copy project files
-COPY . .
+COPY . /var/www/html
 
 # Install PHP dependencies
 RUN composer install \
@@ -25,6 +25,8 @@ RUN composer install \
     --prefer-dist \
     --no-dev \
     --no-progress
+    
+RUN composer dump-autoload --optimize
 
 # Create storage directory and assign permissions
 RUN mkdir -p /var/www/html/storage/receipts \
@@ -43,6 +45,8 @@ nginx -g "daemon off;"\n\
 
 # Expose port 80 for Railway (Nginx will listen here)
 EXPOSE 80
+
+RUN chown -R www-data:www-data /var/www/html
 
 # Run the startup script
 CMD ["/usr/local/bin/start.sh"]
