@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require dirname(_DIR_) . '/vendor/autoload.php';
 require dirname(__DIR__) . '/app/config/bootstrap.php';
-require dirname(__DIR__) . '/app/controllers/AuthController.php';
 
 use App\Core\Auth;
 use App\Controllers\AuthController;
