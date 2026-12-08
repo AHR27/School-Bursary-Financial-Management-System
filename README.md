@@ -1,4 +1,5 @@
 School Bursary Financial Management System (SBFMS)
+
 A database-driven web application designed to streamline financial management for educational institutions. This system allows bursary clerks and administrators to manage student records, assign fees, record payments and expenses, generate receipts, and track the overall financial health of the school.
 
 Technologies Used:
@@ -87,9 +88,9 @@ Password: Tester@123
 
 Bursary Clerk (Regular User):
 
-Email: aferguson123@gmail.com
+Email: tbrown24@gmail.com
 
-Password: Letm3loveyou!
+Password: Tester@789
 
 (Alternatively, you can register a new account directly on the login page).
 
