@@ -74,7 +74,7 @@ User: sbfms_user
 Password: (The password you set in your .env file)
 
 Live Application:
-You can access the live application here: [https://your-app.up.railway.app](https://your-app.up.railway.app)
+You can access the live application here: [https://worthy-cooperation-production-d7718813.up.railway.app/]
 
 Demonstration Accounts
 Use the following credentials to test the system:
