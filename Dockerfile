@@ -25,16 +25,15 @@ RUN composer install \
     --prefer-dist \
     --no-dev \
     --no-progress
-    
+
+# Force Composer to generate the autoload files
 RUN composer dump-autoload --optimize
 
 # Create storage directory and assign permissions
 RUN mkdir -p /var/www/html/storage/receipts \
-    && chown -R www-data:www-data /var/www/html/storage /var/www/html/public \
-    && chmod -R 750 /var/www/html/storage
+    && chown -R www-data:www-data /var/www/html
 
 # Copy the custom Nginx configuration
-# (We will create this file in Step 2)
 COPY docker/nginx.conf /etc/nginx/sites-available/default
 
 # Create a startup script to run both Nginx and PHP-FPM
@@ -43,10 +42,8 @@ php-fpm -D\n\
 nginx -g "daemon off;"\n\
 ' > /usr/local/bin/start.sh && chmod +x /usr/local/bin/start.sh
 
-# Expose port 80 for Railway (Nginx will listen here)
+# Expose port 80 for Railway
 EXPOSE 80
-
-RUN chown -R www-data:www-data /var/www/html
 
 # Run the startup script
 CMD ["/usr/local/bin/start.sh"]
